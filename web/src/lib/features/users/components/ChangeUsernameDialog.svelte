@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { AppDialog, Button, InputTextField } from '$lib/ui/components';
+  import { AppDialog, Button, InputTextField } from '#lib/ui/components/index.ts';
   import { Check } from '@lucide/svelte';
   import type { UsersService } from '../api/users';
-  import { createForm } from '$lib/ui/utils';
-  import { validateUsername } from '$lib/features/auth/validation';
-  import { invalidateAll } from '$app/navigation';
+  import { createForm } from '#lib/ui/utils.ts';
+  import { validateUsername } from '#lib/features/auth/validation.ts';
+  import { refreshAll } from '$app/navigation';
   import { untrack } from 'svelte';
 
   let {
@@ -30,7 +30,7 @@
     onSubmit: (values) => usersService.updateProfile({ userName: values.userName.trim() }),
     onSuccess: () => {
       changeSuccess = true;
-      invalidateAll();
+      refreshAll();
     }
   });
 

@@ -1,20 +1,20 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import { authConfig } from '$lib/config/auth';
-  import { AuthService } from '$lib/features/auth/api/auth';
-  import { apiClient } from '$lib/core/api.client';
+  import { authConfig } from '#lib/config/auth.ts';
+  import { AuthService } from '#lib/features/auth/api/auth.ts';
+  import { apiClient } from '#lib/core/api.client.ts';
   import {
     Button as AppButton,
     GoBackButton,
     InputTextField,
     SplitLayout
-  } from '$lib/ui/components';
+  } from '#lib/ui/components/index.ts';
   import { Lock } from '@lucide/svelte';
-  import { createForm } from '$lib/ui/_utils/form.svelte';
-  import type { ProblemDetails } from '$lib/core/types/app';
-  import ResetPasswordModal from '$lib/features/auth/components/ResetPasswordModal.svelte';
-  import PasswordStrength from '$lib/features/auth/components/PasswordStrength.svelte';
-  import { validatePassword, validatePasswordConfirm } from '$lib/features/auth/validation';
+  import { createForm } from '#lib/ui/_utils/form.svelte.ts';
+  import type { ProblemDetails } from '#lib/core/types/app.ts';
+  import ResetPasswordModal from '#lib/features/auth/components/ResetPasswordModal.svelte';
+  import PasswordStrength from '#lib/features/auth/components/PasswordStrength.svelte';
+  import { validatePassword, validatePasswordConfirm } from '#lib/features/auth/validation.ts';
 
   let { data } = $props();
 
@@ -144,7 +144,7 @@
     <p class="text-center text-sm font-normal text-gray-700 sm:text-start dark:text-gray-400">
       Remember your password?
       <a
-        href={resolve('/sign-in')}
+        href={resolve('sign-in')}
         class="rounded-sm text-brand-500 underline underline-offset-2 transition-all duration-200 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:text-brand-400 dark:hover:text-brand-500"
       >
         Sign in

@@ -1,7 +1,7 @@
 <script lang="ts" generics="T extends string">
   import { ToggleGroup } from 'bits-ui';
   import type { LucideIcon } from '@lucide/svelte';
-  import { cn } from '$lib/ui/utils';
+  import { cn } from '#lib/ui/utils.ts';
 
   interface Option {
     value: T;

@@ -1,9 +1,9 @@
 import { parse } from 'set-cookie-parser';
-import { env } from '$env/dynamic/private';
-import { createApiClient } from '$lib/core/createApiClient';
+import { API_BASE_URL } from '$app/env/private';
+import { createApiClient } from '#lib/core/createApiClient.ts';
 
 export const apiClient = createApiClient({
-  baseUrl: () => env.API_BASE_URL || 'http://localhost:3001',
+  baseUrl: () => API_BASE_URL || 'http://localhost:3001',
   fromServer: true,
   selectFetch: (event) => event?.fetch ?? fetch,
   prepareHeaders: (headers, event) => {

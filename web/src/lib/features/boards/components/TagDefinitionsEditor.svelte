@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { Button, InputTextField } from '$lib/ui/components';
-  import { errorStore } from '$lib/ui/stores/error.svelte';
-  import { TagsService } from '$lib/features/boards/api/tags.api';
-  import { apiClient } from '$lib/core/api.client';
+  import { Button, InputTextField } from '#lib/ui/components/index.ts';
+  import { errorStore } from '#lib/ui/stores/error.svelte.ts';
+  import { TagsService } from '#lib/features/boards/api/tags.api.ts';
+  import { apiClient } from '#lib/core/api.client.ts';
   import {
     TAG_COLORS,
     type GetBoardByIdResponse,
     type TagColor
-  } from '$lib/features/boards/types/boards.api';
-  import { tagChipClass, tagSwatchClass } from '$lib/features/boards/tagColors';
-  import { slideReveal } from '$lib/ui/utils';
-  import type { Result } from '$lib/core/types/app';
+  } from '#lib/features/boards/types/boards.api.ts';
+  import { tagChipClass, tagSwatchClass } from '#lib/features/boards/tagColors.ts';
+  import { slideReveal } from '#lib/ui/utils.ts';
+  import type { Result } from '#lib/core/types/app.ts';
   import { slide } from 'svelte/transition';
   import { Check, Pencil, Plus, Trash2, X } from '@lucide/svelte';
 

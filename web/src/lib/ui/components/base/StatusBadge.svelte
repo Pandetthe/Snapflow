@@ -3,7 +3,7 @@
 </script>
 
 <script lang="ts">
-  import { cn } from '$lib/ui/utils';
+  import { cn } from '#lib/ui/utils.ts';
   import type { Snippet } from 'svelte';
 
   let {

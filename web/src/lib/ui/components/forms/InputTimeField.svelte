@@ -2,8 +2,8 @@
   import { TimeField, Popover } from 'bits-ui';
   import { parseTime } from '@internationalized/date';
   import { Clock3, X, type LucideIcon } from '@lucide/svelte';
-  import { cn, floatingMotionClass, slideReveal } from '$lib/ui/utils';
-  import { ClockPicker } from '$lib/ui/components';
+  import { cn, floatingMotionClass, slideReveal } from '#lib/ui/utils.ts';
+  import { ClockPicker } from '#lib/ui/components/index.ts';
   import { slide } from 'svelte/transition';
 
   interface Props {

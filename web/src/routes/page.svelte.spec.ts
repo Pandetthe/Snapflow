@@ -3,10 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import Page from './+page.svelte';
 
-vi.mock('$env/dynamic/public', () => ({
-  env: {
-    PUBLIC_API_BASE_URL: 'http://localhost:5000'
-  }
+vi.mock('$app/env/public', () => ({
+  PUBLIC_API_BASE_URL: 'http://localhost:5000'
 }));
 
 const guestData = {

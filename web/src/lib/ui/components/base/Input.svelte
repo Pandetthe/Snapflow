@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { InputDateField, InputTextField, InputTimeField } from '$lib/ui/components';
+  import { InputDateField, InputTextField, InputTimeField } from '#lib/ui/components/index.ts';
   import type { ComponentProps } from 'svelte';
 
   type FieldProps = ComponentProps<typeof InputTextField> &

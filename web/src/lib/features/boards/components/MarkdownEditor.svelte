@@ -22,15 +22,15 @@
     Table,
     Video
   } from '@lucide/svelte';
-  import { Button } from '$lib/ui/components';
-  import { cn } from '$lib/ui/utils';
-  import { descriptionEmoji } from '$lib/features/boards/markdown/emoji';
+  import { Button } from '#lib/ui/components/index.ts';
+  import { cn } from '#lib/ui/utils.ts';
+  import { descriptionEmoji } from '#lib/features/boards/markdown/emoji.ts';
   import {
     descriptionExtensions,
     normalizeLinkHref,
     normalizeMediaUrl
-  } from '$lib/features/boards/markdown/extensions';
-  import '$lib/features/boards/styles/markdown.css';
+  } from '#lib/features/boards/markdown/extensions.ts';
+  import '#lib/features/boards/styles/markdown.css';
 
   /**
    * A rich text field that reads and writes markdown. `value` is read once, when the editor mounts

@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { AppDialog, Button, InputTextField, UserAvatar } from '$lib/ui/components';
-  import type { GetBoardByIdResponse } from '$lib/features/boards/types/boards.api';
-  import type { Result } from '$lib/core/types/app';
-  import { createForm } from '$lib/ui/utils';
+  import { AppDialog, Button, InputTextField, UserAvatar } from '#lib/ui/components/index.ts';
+  import type { GetBoardByIdResponse } from '#lib/features/boards/types/boards.api.ts';
+  import type { Result } from '#lib/core/types/app.ts';
+  import { createForm } from '#lib/ui/utils.ts';
   import { untrack } from 'svelte';
-  import { getBoardContext } from '$lib/features/boards/context/board.context';
+  import { getBoardContext } from '#lib/features/boards/context/board.context.ts';
   import { Check, Pencil } from '@lucide/svelte';
-  import { tagChipClass } from '$lib/features/boards/tagColors';
+  import { tagChipClass } from '#lib/features/boards/tagColors.ts';
   import MarkdownView from './MarkdownView.svelte';
   import TagChip from './TagChip.svelte';
 

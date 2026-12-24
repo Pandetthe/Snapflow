@@ -1,8 +1,7 @@
-/// <reference types="vite-plugin-pwa/info" />
-/// <reference types="vite-plugin-pwa/client" />
-/// <reference types="vite-plugin-pwa/svelte" />
+/// <reference types="@unplugin-pwa/core/info" />
+/// <reference types="@unplugin-pwa/core/client" />
 
-import type { User } from '$lib/features/users/api/users';
+import type { User } from '#lib/features/users/api/users.ts';
 
 declare module '*.svelte';
 

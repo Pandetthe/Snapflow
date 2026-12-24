@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, GithubIcon } from '$lib/ui/components';
+  import { Button, GithubIcon } from '#lib/ui/components/index.ts';
   import { Bug } from '@lucide/svelte';
 
   const version = __APP_VERSION__;

@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { LucideIcon } from '@lucide/svelte';
   import type { Snippet } from 'svelte';
-  import { cn } from '$lib/ui/utils';
+  import { cn } from '#lib/ui/utils.ts';
 
   let {
     icon: Icon,

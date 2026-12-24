@@ -7,26 +7,26 @@
     TRIGGERS
   } from 'svelte-dnd-action';
   import type { DndEvent } from 'svelte-dnd-action';
-  import { boardZone } from '$lib/features/boards/actions/boardZone';
-  import { dragHandles } from '$lib/features/boards/stores/dragHandles.svelte';
+  import { boardZone } from '#lib/features/boards/actions/boardZone.ts';
+  import { dragHandles } from '#lib/features/boards/stores/dragHandles.svelte.ts';
   import List from './List.svelte';
-  import { getBoardContext, getBoardUI } from '$lib/features/boards/context/board.context';
-  import type { GetBoardByIdResponse } from '$lib/features/boards/types/boards.api';
-  import { errorStore } from '$lib/ui/stores/error.svelte';
-  import { Button } from '$lib/ui/components';
+  import { getBoardContext, getBoardUI } from '#lib/features/boards/context/board.context.ts';
+  import type { GetBoardByIdResponse } from '#lib/features/boards/types/boards.api.ts';
+  import { errorStore } from '#lib/ui/stores/error.svelte.ts';
+  import { Button } from '#lib/ui/components/index.ts';
   import { ScrollArea } from 'bits-ui';
-  import { triggerHaptic } from '$lib/ui/utils';
+  import { triggerHaptic } from '#lib/ui/utils.ts';
   import { GripVertical, Pencil, Plus } from '@lucide/svelte';
-  import { LAYOUT_FLIP_MS, layoutFlip } from '$lib/features/boards/animations/motion';
+  import { LAYOUT_FLIP_MS, layoutFlip } from '#lib/features/boards/animations/motion.ts';
   import {
     forgetDraggedList,
     holdListZoneHeights,
     measureDraggedList,
     releaseListZoneHeights,
     sizeDraggedList
-  } from '$lib/features/boards/animations/zoneHeights';
+  } from '#lib/features/boards/animations/zoneHeights.ts';
   import MovedByIndicator from './MovedByIndicator.svelte';
-  import { storedToCss } from '$lib/features/boards/sizes';
+  import { storedToCss } from '#lib/features/boards/sizes.ts';
 
   let { swimlane = $bindable() }: { swimlane: GetBoardByIdResponse.SwimlaneDto } = $props();
 

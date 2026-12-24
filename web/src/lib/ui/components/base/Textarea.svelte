@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { HTMLTextareaAttributes } from 'svelte/elements';
   import { Label } from 'bits-ui';
-  import { cn } from '$lib/ui/utils';
+  import { cn } from '#lib/ui/utils.ts';
   import type { LucideIcon } from '@lucide/svelte';
 
   interface Props extends HTMLTextareaAttributes {

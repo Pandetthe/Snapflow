@@ -2,11 +2,11 @@
   import { page } from '$app/state';
   import { onNavigate } from '$app/navigation';
   import '../app.css';
-  import favicon from '$lib/assets/favicon.svg';
-  import { AppHeader, ErrorModal, NoticeModal } from '$lib/ui/components';
-  import { errorStore } from '$lib/ui/stores/error.svelte';
-  import { noticeStore, type AppNotice } from '$lib/ui/stores/notice.svelte';
-  import type { AppError } from '$lib/core/types/app.js';
+  import favicon from '#lib/assets/favicon.svg';
+  import { AppHeader, ErrorModal, NoticeModal } from '#lib/ui/components/index.ts';
+  import { errorStore } from '#lib/ui/stores/error.svelte.ts';
+  import { noticeStore, type AppNotice } from '#lib/ui/stores/notice.svelte.ts';
+  import type { AppError } from '#lib/core/types/app.js';
   import { onMount, untrack } from 'svelte';
   import { pwaInfo } from 'virtual:pwa-info';
   let { children, data } = $props();
@@ -16,8 +16,8 @@
       const { registerSW } = await import('virtual:pwa-register');
       registerSW({
         immediate: true,
-        onRegistered(r) {
-          console.info(`SW Registered: ${r}`);
+        onRegisteredSW(_, registration) {
+          console.info(`SW Registered: ${registration}`);
         },
         onRegisterError(error) {
           console.error('SW registration error', error);
@@ -28,6 +28,7 @@
 
   // One transition for every page change (View Transitions API, styled in app.css); no-op where unsupported.
   onNavigate((navigation) => {
+    if (navigation.shallow && navigation.type === 'goto') return;
     if (!document.startViewTransition) return;
 
     return new Promise((resolve) => {

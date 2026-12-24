@@ -1,18 +1,18 @@
 <script lang="ts">
-  import { UsersService } from '$lib/features/users/api/users';
-  import { apiClient } from '$lib/core/api.client';
-  import { FullLayout, GoBackButton, Button, SettingsSection } from '$lib/ui/components';
-  import AvatarSection from '$lib/features/users/components/AvatarSection.svelte';
-  import SettingRow from '$lib/features/users/components/SettingRow.svelte';
-  import ChangeUsernameDialog from '$lib/features/users/components/ChangeUsernameDialog.svelte';
-  import ChangeEmailDialog from '$lib/features/users/components/ChangeEmailDialog.svelte';
-  import ChangePasswordDialog from '$lib/features/users/components/ChangePasswordDialog.svelte';
-  import SetPasswordDialog from '$lib/features/users/components/SetPasswordDialog.svelte';
-  import DangerZone from '$lib/features/users/components/DangerZone.svelte';
-  import TwoFactorSetupDialog from '$lib/features/users/components/TwoFactorSetupDialog.svelte';
-  import TwoFactorManageDialog from '$lib/features/users/components/TwoFactorManageDialog.svelte';
-  import PasskeysDialog from '$lib/features/users/components/PasskeysDialog.svelte';
-  import LinkedAccountsSection from '$lib/features/users/components/LinkedAccountsSection.svelte';
+  import { UsersService } from '#lib/features/users/api/users.ts';
+  import { apiClient } from '#lib/core/api.client.ts';
+  import { FullLayout, GoBackButton, Button, SettingsSection } from '#lib/ui/components/index.ts';
+  import AvatarSection from '#lib/features/users/components/AvatarSection.svelte';
+  import SettingRow from '#lib/features/users/components/SettingRow.svelte';
+  import ChangeUsernameDialog from '#lib/features/users/components/ChangeUsernameDialog.svelte';
+  import ChangeEmailDialog from '#lib/features/users/components/ChangeEmailDialog.svelte';
+  import ChangePasswordDialog from '#lib/features/users/components/ChangePasswordDialog.svelte';
+  import SetPasswordDialog from '#lib/features/users/components/SetPasswordDialog.svelte';
+  import DangerZone from '#lib/features/users/components/DangerZone.svelte';
+  import TwoFactorSetupDialog from '#lib/features/users/components/TwoFactorSetupDialog.svelte';
+  import TwoFactorManageDialog from '#lib/features/users/components/TwoFactorManageDialog.svelte';
+  import PasskeysDialog from '#lib/features/users/components/PasskeysDialog.svelte';
+  import LinkedAccountsSection from '#lib/features/users/components/LinkedAccountsSection.svelte';
   import {
     Fingerprint,
     Plus,
@@ -24,13 +24,16 @@
     Smartphone,
     Settings2
   } from '@lucide/svelte';
-  import { afterNavigate, invalidateAll } from '$app/navigation';
+  import { afterNavigate, refreshAll } from '$app/navigation';
 
   let { data } = $props();
   const usersService = new UsersService(apiClient);
 
   let backHref = $state('/');
-  afterNavigate(({ from }) => {
+
+  afterNavigate(({ from, shallow, type }) => {
+    if (shallow && type === 'goto') return;
+
     backHref = from?.url.pathname ?? '/';
   });
 
@@ -169,7 +172,7 @@
                       bind:open={isEditingPassword}
                       email={data.user?.email ?? ''}
                       {usersService}
-                      onChange={invalidateAll}
+                      onChange={refreshAll}
                     />
                   {/if}
                 </div>
@@ -204,7 +207,7 @@
                     bind:open={isEditingPasskeys}
                     {usersService}
                     passkeys={data.passkeys}
-                    onChange={invalidateAll}
+                    onChange={refreshAll}
                   />
                 </div>
               {/if}
@@ -241,13 +244,13 @@
                       bind:open={isEditingTwoFactor}
                       {usersService}
                       recoveryCodesLeft={twoFactor.recoveryCodesLeft}
-                      onChange={invalidateAll}
+                      onChange={refreshAll}
                     />
                   {:else}
                     <TwoFactorSetupDialog
                       bind:open={isEditingTwoFactor}
                       {usersService}
-                      onChange={invalidateAll}
+                      onChange={refreshAll}
                     />
                   {/if}
                 </div>
@@ -262,7 +265,7 @@
             logins={data.logins}
             ldapDisplayName={data.authProviders.ldap?.displayName ?? null}
             {usersService}
-            onChange={invalidateAll}
+            onChange={refreshAll}
           />
         {/if}
 

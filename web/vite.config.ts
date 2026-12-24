@@ -1,9 +1,10 @@
+import adapter from '@sveltejs/adapter-node';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
-import { sveltekit } from '@sveltejs/kit/vite';
-import { SvelteKitPWA } from '@vite-pwa/sveltekit';
+import { withPwa } from '@vite-pwa/sveltekit';
 import pino from 'pino';
 import { readFileSync } from 'node:fs';
 
@@ -19,10 +20,7 @@ const createCustomLogger = () => {
   const logger = pino({
     transport: {
       targets: [
-        {
-          target: 'pino-pretty',
-          options: { colorize: true }
-        },
+        { target: 'pino-pretty', options: { colorize: true } },
         ...(otlpEndpoint
           ? [
               {
@@ -71,54 +69,65 @@ export default defineConfig(({ command }) => {
     },
     plugins: [
       tailwindcss(),
-      sveltekit(),
-      SvelteKitPWA({
-        registerType: 'autoUpdate',
-        kit: {
-          includeVersionFile: true
+      withPwa(
+        {
+          preprocess: vitePreprocess(),
+          adapter: adapter(),
+          serviceWorker: { register: false },
+          tracing: { server: true }
         },
-        manifest: {
-          name: 'Snapflow',
-          short_name: 'Snapflow',
-          description:
-            'Simple, open-source kanban application that helps teams collaborate effectively.',
-          theme_color: '#465fff',
-          background_color: '#f9fafb',
-          display: 'standalone',
+        {
+          registerType: 'autoUpdate',
+          base: '/',
           scope: '/',
-          start_url: '/',
-          orientation: 'portrait-primary',
-          icons: [
-            {
-              src: 'favicon.svg',
-              sizes: 'any',
-              type: 'image/svg+xml',
-              purpose: 'any'
-            },
-            {
-              src: 'web-app-manifest-192x192.png',
-              sizes: '192x192',
-              type: 'image/png',
-              purpose: 'any'
-            },
-            {
-              src: 'web-app-manifest-512x512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any'
-            },
-            {
-              src: 'apple-touch-icon.png',
-              sizes: '180x180',
-              type: 'image/png',
-              purpose: 'any'
-            }
-          ]
-        },
-        workbox: {
-          globPatterns: ['client/**/*.{js,css,ico,png,svg,webp,webmanifest}']
+          kit: {
+            includeVersionFile: true
+          },
+          manifest: {
+            name: 'Snapflow',
+            short_name: 'Snapflow',
+            description:
+              'Simple, open-source kanban application that helps teams collaborate effectively.',
+            theme_color: '#465fff',
+            background_color: '#f9fafb',
+            display: 'standalone',
+            scope: '/',
+            start_url: '/',
+            orientation: 'portrait-primary',
+            icons: [
+              {
+                src: 'favicon.svg',
+                sizes: 'any',
+                type: 'image/svg+xml',
+                purpose: 'any'
+              },
+              {
+                src: 'web-app-manifest-192x192.png',
+                sizes: '192x192',
+                type: 'image/png',
+                purpose: 'any'
+              },
+              {
+                src: 'web-app-manifest-512x512.png',
+                sizes: '512x512',
+                type: 'image/png',
+                purpose: 'any'
+              },
+              {
+                src: 'apple-touch-icon.png',
+                sizes: '180x180',
+                type: 'image/png',
+                purpose: 'any'
+              }
+            ]
+          },
+          generateSW: {
+            globPatterns: ['client/**/*.{js,css,ico,png,svg,webp,webmanifest}'],
+            globStrict: false,
+            navigateFallback: null
+          }
         }
-      }),
+      ),
       ...(isServe ? [devtoolsJson()] : [])
     ],
     server: {

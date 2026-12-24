@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Label, Select } from 'bits-ui';
   import { Check, ChevronDown, ChevronsDown, ChevronsUp } from '@lucide/svelte';
-  import { cn, floatingMotionClass, slideReveal } from '$lib/ui/utils';
+  import { cn, floatingMotionClass, slideReveal } from '#lib/ui/utils.ts';
   import { slide } from 'svelte/transition';
 
   interface Option {

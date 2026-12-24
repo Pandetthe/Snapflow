@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { AppDialog, Button, InputTextField } from '$lib/ui/components';
+  import { AppDialog, Button, InputTextField } from '#lib/ui/components/index.ts';
   import { TriangleAlert } from '@lucide/svelte';
 
   let {

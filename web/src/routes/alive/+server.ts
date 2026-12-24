@@ -1,8 +1,6 @@
-import { json } from '@sveltejs/kit';
-
 /** @type {import('./$types').RequestHandler} */
 export function GET() {
-  return json(
+  return Response.json(
     {
       status: 'alive',
       time: new Date().toISOString()

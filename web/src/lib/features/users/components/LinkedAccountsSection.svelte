@@ -1,19 +1,19 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { replaceState } from '$app/navigation';
+  import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { Link2, Unlink } from '@lucide/svelte';
-  import { AppDialog, Button, SettingsSection } from '$lib/ui/components';
+  import { AppDialog, Button, SettingsSection } from '#lib/ui/components/index.ts';
   import SettingRow from './SettingRow.svelte';
-  import { errorStore } from '$lib/ui/stores/error.svelte';
-  import { triggerHaptic } from '$lib/ui/utils';
-  import { noticeStore } from '$lib/ui/stores/notice.svelte';
-  import ProviderLogo from '$lib/features/auth/components/ProviderLogo.svelte';
+  import { errorStore } from '#lib/ui/stores/error.svelte.ts';
+  import { triggerHaptic } from '#lib/ui/utils.ts';
+  import { noticeStore } from '#lib/ui/stores/notice.svelte.ts';
+  import ProviderLogo from '#lib/features/auth/components/ProviderLogo.svelte';
   import {
     externalLinkUrl,
     type ExternalProvider,
     type ExternalProviderType
-  } from '$lib/features/auth/api/auth';
+  } from '#lib/features/auth/api/auth.ts';
   import type { ExternalLogin, UsersService } from '../api/users';
 
   let {
@@ -118,7 +118,7 @@
       );
     }
 
-    replaceState(resolve('/profile'), {});
+    goto(resolve('profile'), { shallow: true, replace: true });
   });
 </script>
 

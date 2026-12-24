@@ -1,10 +1,10 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import { onMount } from 'svelte';
-  import { authConfig } from '$lib/config/auth';
-  import { AuthService } from '$lib/features/auth/api/auth';
-  import type { ProblemDetails } from '$lib/core/types/app';
-  import { apiClient } from '$lib/core/api.client';
+  import { authConfig } from '#lib/config/auth.ts';
+  import { AuthService } from '#lib/features/auth/api/auth.ts';
+  import type { ProblemDetails } from '#lib/core/types/app.ts';
+  import { apiClient } from '#lib/core/api.client.ts';
   import {
     Button,
     Checkbox,
@@ -13,19 +13,19 @@
     InputTextField,
     SegmentedControl,
     SplitLayout
-  } from '$lib/ui/components';
+  } from '#lib/ui/components/index.ts';
   import { Fingerprint, Mail, Lock, User } from '@lucide/svelte';
-  import { createForm } from '$lib/ui/utils';
-  import { errorStore } from '$lib/ui/stores/error.svelte';
+  import { createForm } from '#lib/ui/utils.ts';
+  import { errorStore } from '#lib/ui/stores/error.svelte.ts';
   import {
     getPasskey,
     isPasskeyDismissed,
     passkeyAutofillSupported,
     passkeysSupported,
     type PasskeyJson
-  } from '$lib/features/auth/passkeys';
-  import SignInModal from '$lib/features/auth/components/SignInModal.svelte';
-  import ExternalProviderButtons from '$lib/features/auth/components/ExternalProviderButtons.svelte';
+  } from '#lib/features/auth/passkeys.ts';
+  import SignInModal from '#lib/features/auth/components/SignInModal.svelte';
+  import ExternalProviderButtons from '#lib/features/auth/components/ExternalProviderButtons.svelte';
 
   let { data } = $props();
 
@@ -506,7 +506,7 @@
           />
           {#if !ldapMode}
             <a
-              href={resolve('/forgot-password')}
+              href={resolve('forgot-password')}
               class="rounded-sm text-sm whitespace-nowrap text-brand-500 underline underline-offset-2 transition-all duration-200 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:text-brand-400 dark:hover:text-brand-500"
             >
               Forgot password?
@@ -548,7 +548,7 @@
       <p class="text-center text-sm font-normal text-gray-800 sm:text-start dark:text-gray-100">
         Don't have an account?
         <a
-          href={resolve('/sign-up')}
+          href={resolve('sign-up')}
           class="rounded-sm text-brand-500 underline underline-offset-2 transition-all duration-200 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:text-brand-400 dark:hover:text-brand-500"
         >
           Sign up

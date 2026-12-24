@@ -1,6 +1,5 @@
-import { json } from '@sveltejs/kit';
-import { apiClient } from '$lib/server/api.server';
-import logger from '$lib/logger';
+import { apiClient } from '#lib/server/api.server.ts';
+import logger from '#lib/logger.ts';
 import type { RequestEvent } from './$types';
 
 export async function GET(event: RequestEvent) {
@@ -34,7 +33,7 @@ export async function GET(event: RequestEvent) {
   const totalDuration = performance.now() - start;
   const totalDurationString = new Date(totalDuration).toISOString().slice(11, -1);
 
-  return json(
+  return Response.json(
     {
       status: isHealthy ? 'Healthy' : 'Unhealthy',
       totalDuration: totalDurationString,

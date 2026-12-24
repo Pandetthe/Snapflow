@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Checkbox } from 'bits-ui';
-  import { cn, slideReveal } from '$lib/ui/utils';
+  import { cn, slideReveal } from '#lib/ui/utils.ts';
   import { Check, X } from '@lucide/svelte';
   import { slide } from 'svelte/transition';
 

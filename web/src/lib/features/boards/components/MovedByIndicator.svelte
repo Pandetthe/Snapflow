@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { BoardAction, RecentMove } from '$lib/features/boards/state/boardPresence.svelte';
+  import type { BoardAction, RecentMove } from '#lib/features/boards/state/boardPresence.svelte.ts';
   import { cubicInOut, cubicOut } from 'svelte/easing';
   import type { TransitionConfig } from 'svelte/transition';
-  import { UserAvatar } from '$lib/ui/components';
+  import { UserAvatar } from '#lib/ui/components/index.ts';
   import { Move, Pencil, Plus, Trash2 } from '@lucide/svelte';
 
   /**

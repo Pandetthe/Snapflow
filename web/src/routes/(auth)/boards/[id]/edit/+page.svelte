@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { BoardsService } from '$lib/features/boards/api/boards.api';
-  import { apiClient } from '$lib/core/api.client';
-  import { errorStore } from '$lib/ui/stores/error.svelte';
+  import { BoardsService } from '#lib/features/boards/api/boards.api.ts';
+  import { apiClient } from '#lib/core/api.client.ts';
+  import { errorStore } from '#lib/ui/stores/error.svelte.ts';
   import {
     Button,
     FullLayout,
@@ -9,9 +9,9 @@
     GoBackButton,
     SettingsSection,
     Textarea
-  } from '$lib/ui/components';
-  import BoardMembersEditor from '$lib/features/boards/components/BoardMembersEditor.svelte';
-  import { createForm } from '$lib/ui/utils';
+  } from '#lib/ui/components/index.ts';
+  import BoardMembersEditor from '#lib/features/boards/components/BoardMembersEditor.svelte';
+  import { createForm } from '#lib/ui/utils.ts';
   import {
     Trash2,
     Users,
@@ -22,16 +22,15 @@
     RotateCcw,
     Eye
   } from '@lucide/svelte';
-  import { afterNavigate, goto, invalidateAll } from '$app/navigation';
+  import { afterNavigate, goto, refreshAll } from '$app/navigation';
   import { resolve } from '$app/paths';
-  import type { Pathname } from '$app/types';
-  import type { BoardVisibility, MemberRole } from '$lib/features/boards/types/boards.api';
-  import type { OwnerMember, SelectedMember } from '$lib/features/boards/types/members';
+  import type { BoardVisibility, MemberRole } from '#lib/features/boards/types/boards.api.ts';
+  import type { OwnerMember, SelectedMember } from '#lib/features/boards/types/members.ts';
   import { untrack } from 'svelte';
-  import TransferOwnershipModal from '$lib/features/boards/components/TransferOwnershipModal.svelte';
-  import DeleteBoardModal from '$lib/features/boards/components/DeleteBoardModal.svelte';
-  import TagDefinitionsEditor from '$lib/features/boards/components/TagDefinitionsEditor.svelte';
-  import VisibilitySelector from '$lib/features/boards/components/VisibilitySelector.svelte';
+  import TransferOwnershipModal from '#lib/features/boards/components/TransferOwnershipModal.svelte';
+  import DeleteBoardModal from '#lib/features/boards/components/DeleteBoardModal.svelte';
+  import TagDefinitionsEditor from '#lib/features/boards/components/TagDefinitionsEditor.svelte';
+  import VisibilitySelector from '#lib/features/boards/components/VisibilitySelector.svelte';
 
   let { data } = $props();
   const board = $derived.by(() => data.board);
@@ -46,7 +45,7 @@
     avatarUrl: string | null;
   };
 
-  let backHref = $state<Pathname>('/');
+  let backHref = $state('/');
 
   let membersEditor = $state<ReturnType<typeof BoardMembersEditor>>();
 
@@ -86,9 +85,10 @@
 
   const selectedMembersCount = $derived(selectedMembers.length + (ownerMember ? 1 : 0));
 
-  afterNavigate(({ from }) => {
-    backHref = (from?.url.pathname.replace(/\/edit$/, '') ??
-      `/boards/${data.board.id}`) as Pathname;
+  afterNavigate(({ from, shallow, type }) => {
+    if (shallow && type === 'goto') return;
+
+    backHref = from?.url.pathname.replace(/\/edit$/, '') ?? `/boards/${data.board.id}`;
   });
 
   let submitted: typeof baseline | null = null;
@@ -152,7 +152,7 @@
       if (!submitted) return;
       baseline = submitted;
       form.reset({ title: submitted.title, description: submitted.description });
-      invalidateAll();
+      refreshAll();
     }
   });
 
@@ -228,7 +228,7 @@
     try {
       const response = await boardsService.changeOwner(board.id, { userId: transferTargetUserId });
       if (response.ok) {
-        goto(resolve(`/boards/${board.id}`), { invalidateAll: true });
+        goto(resolve(`boards/${board.id}`), { refreshAll: true });
       } else {
         errorStore.addError(
           response.problem?.title ?? 'Transfer Failed',

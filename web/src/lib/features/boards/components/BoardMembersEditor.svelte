@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { Button, InputTextField, UserAvatar } from '$lib/ui/components';
-  import RoleSelector from '$lib/features/boards/components/RoleSelector.svelte';
-  import { createUserSearch } from '$lib/features/users/composables/userSearch.svelte';
-  import { itemIn, itemOut, slideReveal } from '$lib/ui/utils';
+  import { Button, InputTextField, UserAvatar } from '#lib/ui/components/index.ts';
+  import RoleSelector from '#lib/features/boards/components/RoleSelector.svelte';
+  import { createUserSearch } from '#lib/features/users/composables/userSearch.svelte.ts';
+  import { itemIn, itemOut, slideReveal } from '#lib/ui/utils.ts';
   import { UserPlus, X } from '@lucide/svelte';
   import { fade, fly, slide } from 'svelte/transition';
-  import type { SearchUserDto } from '$lib/features/users/api/users';
-  import type { MemberRole } from '$lib/features/boards/types/boards.api';
-  import type { OwnerMember, SelectedMember } from '$lib/features/boards/types/members';
+  import type { SearchUserDto } from '#lib/features/users/api/users.ts';
+  import type { MemberRole } from '#lib/features/boards/types/boards.api.ts';
+  import type { OwnerMember, SelectedMember } from '#lib/features/boards/types/members.ts';
 
   let {
     members = $bindable(),

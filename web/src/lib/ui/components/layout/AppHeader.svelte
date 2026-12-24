@@ -20,14 +20,14 @@
     GithubIcon,
     Button,
     UserAvatar
-  } from '$lib/ui/components';
-  import { AuthService } from '$lib/features/auth/api/auth';
-  import { apiClient } from '$lib/core/api.client';
-  import { errorStore } from '$lib/ui/stores/error.svelte';
-  import { theme } from '$lib/ui/stores/theme.svelte';
-  import { cn } from '$lib/ui/utils';
-  import type { User } from '$lib/features/users/api/users';
-  import { avatarBust } from '$lib/features/users/avatarBust.svelte';
+  } from '#lib/ui/components/index.ts';
+  import { AuthService } from '#lib/features/auth/api/auth.ts';
+  import { apiClient } from '#lib/core/api.client.ts';
+  import { errorStore } from '#lib/ui/stores/error.svelte.ts';
+  import { theme } from '#lib/ui/stores/theme.svelte.ts';
+  import { cn } from '#lib/ui/utils.ts';
+  import type { User } from '#lib/features/users/api/users.ts';
+  import { avatarBust } from '#lib/features/users/avatarBust.svelte.ts';
   import { Dialog, ToggleGroup } from 'bits-ui';
 
   interface Props {

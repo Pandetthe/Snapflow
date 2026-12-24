@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { AppDialog, Button } from '$lib/ui/components';
-  import type { DialogTone } from '$lib/ui/components/dialogs/AppDialog.svelte';
+  import { AppDialog, Button } from '#lib/ui/components/index.ts';
+  import type { DialogTone } from '#lib/ui/components/dialogs/AppDialog.svelte';
   import type { LucideIcon } from '@lucide/svelte';
   import { Check, CircleX, UserX } from '@lucide/svelte';
 

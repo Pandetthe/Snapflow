@@ -30,9 +30,9 @@ Clean Architecture with vertical slices and CQRS, **no mediator library**. Layer
 
 ## Web architecture
 
-- Svelte 5 runes only (no `export let`, no `svelte/store`); rune code outside components lives in `*.svelte.ts`. Tailwind v4, theme tokens in `src/app.css`. UI kit in `src/lib/ui` (import from `$lib/ui/components`).
+- Svelte 5 runes only (no `export let`, no `svelte/store`); rune code outside components lives in `*.svelte.ts`. Tailwind v4, theme tokens in `src/app.css`. UI kit in `src/lib/ui` (import from `#lib/ui/components/index.ts`).
 - Feature code in `src/lib/features/<feature>/{api,types,components,state,stores}`. API types are hand-written, no generated client.
-- Services extend `BaseService` and return `Result<T>`, never throw. Use `$lib/server/api.server.ts` in `+page.server.ts`/hooks (pass `event`), `$lib/core/api.client.ts` in the browser. Env via `$env/dynamic/*`.
+- Services extend `BaseService` and return `Result<T>`, never throw. Use `#lib/server/api.server.ts` in `+page.server.ts`/hooks (pass `event`), `#lib/core/api.client.ts` in the browser. Env variables are declared in `src/env.ts` and imported from `$app/env/{private,public}`.
 - Board mutations go through the SignalR hub (`features/boards/hub`), not REST; a broadcast may arrive before the hub response, so dedupe by id.
 - New external origins must be added to the CSP in `hooks.server.ts`.
 

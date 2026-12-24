@@ -1,10 +1,10 @@
 <script lang="ts">
   import { ChevronDown, User as UserIcon, LogOut, SlidersHorizontal } from '@lucide/svelte';
   import { DropdownMenu } from 'bits-ui';
-  import { Button, UserAvatar } from '$lib/ui/components';
-  import { floatingMotionClass } from '$lib/ui/utils';
-  import type { User } from '$lib/features/users/api/users';
-  import { avatarBust } from '$lib/features/users/avatarBust.svelte';
+  import { Button, UserAvatar } from '#lib/ui/components/index.ts';
+  import { floatingMotionClass } from '#lib/ui/utils.ts';
+  import type { User } from '#lib/features/users/api/users.ts';
+  import { avatarBust } from '#lib/features/users/avatarBust.svelte.ts';
 
   interface Props {
     user: User | null;

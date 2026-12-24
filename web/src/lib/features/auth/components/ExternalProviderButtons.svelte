@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Button } from '$lib/ui/components';
-  import { cn } from '$lib/ui/utils';
+  import { Button } from '#lib/ui/components/index.ts';
+  import { cn } from '#lib/ui/utils.ts';
   import ProviderLogo from './ProviderLogo.svelte';
   import { externalSignInUrl, type ExternalProvider, type ExternalProviderType } from '../api/auth';
 

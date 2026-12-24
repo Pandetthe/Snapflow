@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { AppNotice } from '$lib/ui/stores/notice.svelte';
-  import { AppDialog, Button } from '$lib/ui/components';
+  import type { AppNotice } from '#lib/ui/stores/notice.svelte.ts';
+  import { AppDialog, Button } from '#lib/ui/components/index.ts';
   import { Info } from '@lucide/svelte';
 
   let {

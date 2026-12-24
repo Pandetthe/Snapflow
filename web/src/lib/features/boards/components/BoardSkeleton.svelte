@@ -47,7 +47,7 @@
 </script>
 
 <script lang="ts">
-  import { Skeleton } from '$lib/ui/components';
+  import { Skeleton } from '#lib/ui/components/index.ts';
 
   let { layout = null }: { layout?: SkeletonBand[] | null } = $props();
 

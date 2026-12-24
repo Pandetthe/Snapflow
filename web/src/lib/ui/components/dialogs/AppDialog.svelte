@@ -7,7 +7,7 @@
   import type { Snippet } from 'svelte';
   import type { LucideIcon } from '@lucide/svelte';
   import { X } from '@lucide/svelte';
-  import { cn } from '$lib/ui/utils';
+  import { cn } from '#lib/ui/utils.ts';
   import ResponsiveDialog from './ResponsiveDialog.svelte';
   import ResponsiveAlertDialog from './ResponsiveAlertDialog.svelte';
   import type { DialogBehaviorOptions } from './dialogBehavior.svelte.js';

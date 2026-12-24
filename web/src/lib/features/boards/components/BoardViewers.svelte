@@ -2,8 +2,8 @@
   import { flip } from 'svelte/animate';
   import { scale } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
-  import { UserAvatar } from '$lib/ui/components';
-  import type { GetBoardByIdResponse } from '$lib/features/boards/types/boards.api';
+  import { UserAvatar } from '#lib/ui/components/index.ts';
+  import type { GetBoardByIdResponse } from '#lib/features/boards/types/boards.api.ts';
 
   let {
     viewers,

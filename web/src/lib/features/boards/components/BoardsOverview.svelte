@@ -1,16 +1,19 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import BoardCard from '$lib/features/boards/components/BoardCard.svelte';
-  import BoardCardSkeleton from '$lib/features/boards/components/BoardCardSkeleton.svelte';
-  import PublicBoards from '$lib/features/boards/components/PublicBoards.svelte';
-  import LastRefreshed from '$lib/features/boards/components/LastRefreshed.svelte';
-  import type { PublicBoardDto } from '$lib/features/boards/types/boards.api';
-  import { recentBoards } from '$lib/features/boards/stores/recent.svelte';
-  import { Button, EmptyState, Input, Skeleton } from '$lib/ui/components';
+  import BoardCard from '#lib/features/boards/components/BoardCard.svelte';
+  import BoardCardSkeleton from '#lib/features/boards/components/BoardCardSkeleton.svelte';
+  import PublicBoards from '#lib/features/boards/components/PublicBoards.svelte';
+  import LastRefreshed from '#lib/features/boards/components/LastRefreshed.svelte';
+  import type { PublicBoardDto } from '#lib/features/boards/types/boards.api.ts';
+  import { recentBoards } from '#lib/features/boards/stores/recent.svelte.ts';
+  import { Button, EmptyState, Input, Skeleton } from '#lib/ui/components/index.ts';
   import { History, Folders, Plus, Search } from '@lucide/svelte';
   import { fade, slide } from 'svelte/transition';
-  import { placeholderOut, slideReveal } from '$lib/ui/utils';
-  import { morphPlaceholders, type MorphPair } from '$lib/features/boards/animations/skeletonMorph';
+  import { placeholderOut, slideReveal } from '#lib/ui/utils.ts';
+  import {
+    morphPlaceholders,
+    type MorphPair
+  } from '#lib/features/boards/animations/skeletonMorph.ts';
 
   type BoardData = { id: number; title: string; yourRole?: string };
 

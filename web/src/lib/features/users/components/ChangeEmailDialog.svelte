@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { AppDialog, Button, InputTextField } from '$lib/ui/components';
+  import { AppDialog, Button, InputTextField } from '#lib/ui/components/index.ts';
   import { Check, Mail } from '@lucide/svelte';
   import type { UsersService } from '../api/users';
-  import { validateEmail } from '$lib/features/auth/validation';
-  import { createForm } from '$lib/ui/utils';
+  import { validateEmail } from '#lib/features/auth/validation.ts';
+  import { createForm } from '#lib/ui/utils.ts';
 
   let {
     open = $bindable(false),

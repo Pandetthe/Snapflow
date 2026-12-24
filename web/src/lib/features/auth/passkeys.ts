@@ -72,9 +72,9 @@ function parseRequestOptions(options: PasskeyJson): PublicKeyCredentialRequestOp
 }
 
 function serializeCredential(credential: PublicKeyCredential): PasskeyJson {
-  const serializable = credential as PublicKeyCredential & { toJSON?: () => PasskeyJson };
+  const serializable = credential as { toJSON?: () => unknown };
   if (typeof serializable.toJSON === 'function') {
-    return serializable.toJSON();
+    return serializable.toJSON() as PasskeyJson;
   }
 
   const base = {

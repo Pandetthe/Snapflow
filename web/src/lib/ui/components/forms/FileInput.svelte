@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Label } from 'bits-ui';
   import { FileText, Upload, X } from '@lucide/svelte';
-  import { cn, slideReveal } from '$lib/ui/utils';
+  import { cn, slideReveal } from '#lib/ui/utils.ts';
   import { slide } from 'svelte/transition';
 
   interface Props {

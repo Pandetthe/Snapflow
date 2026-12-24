@@ -1,12 +1,12 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import { Button, GoBackButton, InputTextField, SplitLayout } from '$lib/ui/components';
-  import { authConfig } from '$lib/config/auth';
-  import { AuthService } from '$lib/features/auth/api/auth';
-  import { apiClient } from '$lib/core/api.client';
-  import { createForm } from '$lib/ui/utils';
+  import { Button, GoBackButton, InputTextField, SplitLayout } from '#lib/ui/components/index.ts';
+  import { authConfig } from '#lib/config/auth.ts';
+  import { AuthService } from '#lib/features/auth/api/auth.ts';
+  import { apiClient } from '#lib/core/api.client.ts';
+  import { createForm } from '#lib/ui/utils.ts';
   import { Mail } from '@lucide/svelte';
-  import ForgotPasswordModal from '$lib/features/auth/components/ForgotPasswordModal.svelte';
+  import ForgotPasswordModal from '#lib/features/auth/components/ForgotPasswordModal.svelte';
 
   let showForgotPasswordModal = $state(false);
 
@@ -89,7 +89,7 @@
     <p class="text-center text-sm font-normal text-gray-700 sm:text-start dark:text-gray-400">
       Remember your password?
       <a
-        href={resolve('/sign-in')}
+        href={resolve('sign-in')}
         class="rounded-sm text-brand-500 underline underline-offset-2 transition-all duration-200 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:text-brand-400 dark:hover:text-brand-500"
       >
         Sign in

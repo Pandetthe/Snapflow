@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { cn } from '$lib/ui/utils';
-  import { renderDescriptionHtml } from '$lib/features/boards/markdown/render';
-  import '$lib/features/boards/styles/markdown.css';
+  import { cn } from '#lib/ui/utils.ts';
+  import { renderDescriptionHtml } from '#lib/features/boards/markdown/render.ts';
+  import '#lib/features/boards/styles/markdown.css';
 
   /** A card description rendered read-only, the way the editor shows it, without an editor instance. */
   let { markdown, class: className }: { markdown: string; class?: string } = $props();

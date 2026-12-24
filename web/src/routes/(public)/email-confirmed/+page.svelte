@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Button as AppButton, GoBackButton, SplitLayout } from '$lib/ui/components';
+  import { Button as AppButton, GoBackButton, SplitLayout } from '#lib/ui/components/index.ts';
   import { Check } from '@lucide/svelte';
-  import { cn } from '$lib/ui/utils';
+  import { cn } from '#lib/ui/utils.ts';
 </script>
 
 <svelte:head>

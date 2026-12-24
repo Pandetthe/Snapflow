@@ -1,4 +1,4 @@
-import { cn } from '$lib/ui/utils';
+import { cn } from '#lib/ui/utils.ts';
 
 export type DialogMode = 'modal' | 'drawer';
 export type DialogPlacement = 'center' | 'trigger';

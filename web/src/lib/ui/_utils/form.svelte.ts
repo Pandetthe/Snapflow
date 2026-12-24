@@ -1,6 +1,6 @@
 import { triggerHaptic } from './haptics';
-import { errorStore } from '$lib/ui/stores/error.svelte';
-import type { AppError, ProblemDetails, Result, ValidationError } from '$lib/core/types/app';
+import { errorStore } from '#lib/ui/stores/error.svelte.ts';
+import type { AppError, ProblemDetails, Result, ValidationError } from '#lib/core/types/app.ts';
 
 type ValidationErrors<TValues> = Partial<Record<keyof TValues, string>>;
 

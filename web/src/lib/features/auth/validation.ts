@@ -1,4 +1,4 @@
-import { authConfig } from '$lib/config/auth';
+import { authConfig } from '#lib/config/auth.ts';
 
 export function validateEmail(value: string): string | undefined {
   const trimmed = value.trim();

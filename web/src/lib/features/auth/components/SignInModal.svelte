@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { AppDialog, Button } from '$lib/ui/components';
-  import type { DialogTone } from '$lib/ui/components/dialogs/AppDialog.svelte';
+  import { AppDialog, Button } from '#lib/ui/components/index.ts';
+  import type { DialogTone } from '#lib/ui/components/dialogs/AppDialog.svelte';
   import { AuthService } from '../api/auth';
-  import { apiClient } from '$lib/core/api.client';
-  import { errorStore } from '$lib/ui/stores/error.svelte';
+  import { apiClient } from '#lib/core/api.client.ts';
+  import { errorStore } from '#lib/ui/stores/error.svelte.ts';
   import type { LucideIcon } from '@lucide/svelte';
   import {
     ShieldAlert,

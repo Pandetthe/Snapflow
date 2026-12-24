@@ -1,8 +1,8 @@
 import type { GetBoardByIdResponse, TagColor } from '../types/boards.api';
-import type { Result } from '$lib/core/types/app';
+import type { Result } from '#lib/core/types/app.ts';
 import type { BoardsHub } from '../hub/boards.hub';
-import { errorStore } from '$lib/ui/stores/error.svelte';
-import { triggerHaptic } from '$lib/ui/utils';
+import { errorStore } from '#lib/ui/stores/error.svelte.ts';
+import { triggerHaptic } from '#lib/ui/utils.ts';
 import * as tree from './boardTree';
 import type { BoardPresence } from './boardPresence.svelte';
 

@@ -1,6 +1,6 @@
-import type { ApiClient } from '$lib/core/types/api';
-import type { Result, ProblemDetails, ValidationProblemDetails } from '$lib/core/types/app';
-import logger from '$lib/logger';
+import type { ApiClient } from '#lib/core/types/api.ts';
+import type { Result, ProblemDetails, ValidationProblemDetails } from '#lib/core/types/app.ts';
+import logger from '#lib/logger.ts';
 
 export abstract class BaseService {
   constructor(protected apiClient: ApiClient) {}

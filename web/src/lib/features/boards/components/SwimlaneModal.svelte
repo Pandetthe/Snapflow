@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { AppDialog, Button, InputTextField } from '$lib/ui/components';
+  import { AppDialog, Button, InputTextField } from '#lib/ui/components/index.ts';
   import { slide } from 'svelte/transition';
-  import type { GetBoardByIdResponse } from '$lib/features/boards/types/boards.api';
-  import type { Result } from '$lib/core/types/app';
-  import { createForm, slideReveal } from '$lib/ui/utils';
-  import { fromRem, toRem } from '$lib/features/boards/sizes';
+  import type { GetBoardByIdResponse } from '#lib/features/boards/types/boards.api.ts';
+  import type { Result } from '#lib/core/types/app.ts';
+  import { createForm, slideReveal } from '#lib/ui/utils.ts';
+  import { fromRem, toRem } from '#lib/features/boards/sizes.ts';
 
   const MIN_HEIGHT_REM = 6.25;
   const MAX_HEIGHT_REM = 75;

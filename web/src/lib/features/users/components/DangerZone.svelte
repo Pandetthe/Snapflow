@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { AppDialog, Button, SettingsSection } from '$lib/ui/components';
+  import { AppDialog, Button, SettingsSection } from '#lib/ui/components/index.ts';
   import type { UsersService } from '../api/users';
-  import { triggerHaptic } from '$lib/ui/utils';
+  import { triggerHaptic } from '#lib/ui/utils.ts';
   import { Trash2, TriangleAlert } from '@lucide/svelte';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -24,7 +24,7 @@
     isDeletingAccount = false;
     if (result.ok) {
       triggerHaptic('success');
-      await goto(resolve('/sign-in'));
+      await goto(resolve('sign-in'));
     } else {
       triggerHaptic('error');
       notice = result.problem?.detail ?? 'Your account could not be deleted. Try again.';

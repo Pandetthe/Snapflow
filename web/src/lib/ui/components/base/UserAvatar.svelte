@@ -10,7 +10,7 @@
 </script>
 
 <script lang="ts">
-  import { cn, placeholderOut } from '$lib/ui/utils';
+  import { cn, placeholderOut } from '#lib/ui/utils.ts';
   import { fade } from 'svelte/transition';
   import type { Action } from 'svelte/action';
   import Skeleton from './Skeleton.svelte';

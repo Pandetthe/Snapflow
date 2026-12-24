@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Label, PinInput } from 'bits-ui';
   import { slide } from 'svelte/transition';
-  import { cn, slideReveal } from '$lib/ui/utils';
+  import { cn, slideReveal } from '#lib/ui/utils.ts';
 
   const PATTERNS = {
     numeric: '^\\d+$',
