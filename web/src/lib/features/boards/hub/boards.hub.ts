@@ -1,12 +1,12 @@
 import { HubConnectionBuilder, type HubConnection } from '@microsoft/signalr';
-import { env } from '$env/dynamic/public';
-import logger from '$lib/logger';
+import { PUBLIC_API_BASE_URL } from '$app/env/public';
+import logger from '#lib/logger.ts';
 import type {
   Result,
   ProblemDetails,
   ValidationProblemDetails,
   RankResponse
-} from '$lib/core/types/app';
+} from '#lib/core/types/app.ts';
 import type {
   BoardsHubEvents,
   CreateSwimlaneRequest,
@@ -34,7 +34,7 @@ import type {
   RemoveTagFromCardRequest,
   CreateTagHubResponse,
   UpdateTagHubResponse
-} from '$lib/features/boards/types/boards.hub';
+} from '#lib/features/boards/types/boards.hub.ts';
 
 interface HubEnvelope<T> {
   statusCode: number;
@@ -46,7 +46,8 @@ export class BoardsHub {
   private connection: HubConnection;
 
   constructor(boardId: number) {
-    const url = `${(env.PUBLIC_API_BASE_URL ?? '').replace(/\/+$/, '')}/boards/${boardId}/hub`;
+    const url = `${(PUBLIC_API_BASE_URL ?? '').replace(/\/+$/, '')}/boards/${boardId}/hub`;
+
     this.connection = new HubConnectionBuilder()
       .withUrl(url, { withCredentials: true })
       .withAutomaticReconnect()

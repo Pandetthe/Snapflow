@@ -4,9 +4,9 @@
   import type { Snippet } from 'svelte';
   import type { HTMLAnchorAttributes, HTMLAttributes } from 'svelte/elements';
   import { LoaderCircle } from '@lucide/svelte';
-  import { cn, haptics, type HapticPreset } from '$lib/ui/utils';
-  import { LoadingDots } from '$lib/ui/components';
-  import type { Variant, Size } from '$lib/ui/types';
+  import { cn, haptics, type HapticPreset } from '#lib/ui/utils.ts';
+  import { LoadingDots } from '#lib/ui/components/index.ts';
+  import type { Variant, Size } from '#lib/ui/types.ts';
 
   type Props = Omit<HTMLAttributes<HTMLElement>, 'class' | 'onclick'> &
     Pick<HTMLAnchorAttributes, 'target' | 'rel' | 'download'> & {

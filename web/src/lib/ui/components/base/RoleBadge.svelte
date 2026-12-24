@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn } from '$lib/ui/utils';
+  import { cn } from '#lib/ui/utils.ts';
 
   type Role = 'owner' | 'admin' | 'member' | 'viewer';
 

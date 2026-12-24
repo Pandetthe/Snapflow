@@ -1,5 +1,5 @@
-import { apiClient } from '$lib/core/api.client';
-import { UsersService, type SearchUserDto } from '$lib/features/users/api/users';
+import { apiClient } from '#lib/core/api.client.ts';
+import { UsersService, type SearchUserDto } from '#lib/features/users/api/users.ts';
 
 const DEBOUNCE_MS = 250;
 const MIN_QUERY_LENGTH = 2;

@@ -1,6 +1,6 @@
-import type { ApiClient, ApiEvent } from '$lib/core/types/api';
-import logger from '$lib/logger';
-import { apiRequestCounter, apiRequestDuration } from '$lib/metrics';
+import type { ApiClient, ApiEvent } from '#lib/core/types/api.ts';
+import logger from '#lib/logger.ts';
+import { apiRequestCounter, apiRequestDuration } from '#lib/metrics.ts';
 
 export interface ApiClientOptions {
   /** Read per request, so a base url that changes at runtime is picked up. */

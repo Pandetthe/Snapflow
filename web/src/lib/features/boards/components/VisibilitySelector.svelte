@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { SegmentedControl } from '$lib/ui/components';
-  import ShareBoardModal from '$lib/features/boards/components/ShareBoardModal.svelte';
-  import type { BoardVisibility } from '$lib/features/boards/types/boards.api';
+  import { SegmentedControl } from '#lib/ui/components/index.ts';
+  import ShareBoardModal from '#lib/features/boards/components/ShareBoardModal.svelte';
+  import type { BoardVisibility } from '#lib/features/boards/types/boards.api.ts';
   import { Globe, Link, Lock } from '@lucide/svelte';
 
   let {

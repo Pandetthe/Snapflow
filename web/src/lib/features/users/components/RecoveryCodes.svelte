@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Check, Copy } from '@lucide/svelte';
-  import { Button } from '$lib/ui/components';
+  import { Button } from '#lib/ui/components/index.ts';
 
   let { codes }: { codes: string[] } = $props();
 

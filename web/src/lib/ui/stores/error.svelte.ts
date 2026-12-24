@@ -1,4 +1,4 @@
-import type { AppError } from '$lib/core/types/app';
+import type { AppError } from '#lib/core/types/app.ts';
 
 class ErrorState {
   errors = $state<AppError[]>([]);

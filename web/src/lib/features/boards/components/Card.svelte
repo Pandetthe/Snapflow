@@ -1,12 +1,12 @@
 <script lang="ts">
-  import type { GetBoardByIdResponse } from '$lib/features/boards/types/boards.api';
+  import type { GetBoardByIdResponse } from '#lib/features/boards/types/boards.api.ts';
   import { dragHandle } from 'svelte-dnd-action';
-  import { dragHandles } from '$lib/features/boards/stores/dragHandles.svelte';
-  import { getBoardContext, getBoardUI } from '$lib/features/boards/context/board.context';
-  import { renderDescriptionHtml } from '$lib/features/boards/markdown/render';
-  import { summarizeDescription } from '$lib/features/boards/markdown/summary';
-  import '$lib/features/boards/styles/markdown.css';
-  import { UserAvatar } from '$lib/ui/components';
+  import { dragHandles } from '#lib/features/boards/stores/dragHandles.svelte.ts';
+  import { getBoardContext, getBoardUI } from '#lib/features/boards/context/board.context.ts';
+  import { renderDescriptionHtml } from '#lib/features/boards/markdown/render.ts';
+  import { summarizeDescription } from '#lib/features/boards/markdown/summary.ts';
+  import '#lib/features/boards/styles/markdown.css';
+  import { UserAvatar } from '#lib/ui/components/index.ts';
   import { CalendarDays, GripVertical, ListChecks } from '@lucide/svelte';
   import MovedByIndicator from './MovedByIndicator.svelte';
   import TagChip from './TagChip.svelte';

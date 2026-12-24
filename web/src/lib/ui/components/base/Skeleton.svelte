@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements';
-  import { cn } from '$lib/ui/utils';
+  import { cn } from '#lib/ui/utils.ts';
 
   let { class: className = '', ...rest }: HTMLAttributes<HTMLDivElement> = $props();
 </script>

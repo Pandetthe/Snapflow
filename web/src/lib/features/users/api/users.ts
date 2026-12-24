@@ -1,7 +1,7 @@
-import type { Result } from '$lib/core/types/app';
-import { BaseService } from '$lib/core/base.service';
+import type { Result } from '#lib/core/types/app.ts';
+import { BaseService } from '#lib/core/base.service.ts';
 import type { RequestEvent, ServerLoadEvent } from '@sveltejs/kit';
-import type { PasskeyJson, PasskeyOptions } from '$lib/features/auth/passkeys';
+import type { PasskeyJson, PasskeyOptions } from '#lib/features/auth/passkeys.ts';
 
 export enum AvatarType {
   Gravatar = 'gravatar',

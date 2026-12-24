@@ -1,9 +1,9 @@
 <script lang="ts">
   import { DropdownMenu } from 'bits-ui';
-  import { Button } from '$lib/ui/components';
-  import { theme } from '$lib/ui/stores/theme.svelte';
+  import { Button } from '#lib/ui/components/index.ts';
+  import { theme } from '#lib/ui/stores/theme.svelte.ts';
   import { Sun, Moon, Monitor, Check } from '@lucide/svelte';
-  import { cn, floatingMotionClass } from '$lib/ui/utils';
+  import { cn, floatingMotionClass } from '#lib/ui/utils.ts';
 
   interface Props {
     class?: string;

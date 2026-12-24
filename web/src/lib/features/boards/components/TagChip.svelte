@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { GetBoardByIdResponse } from '$lib/features/boards/types/boards.api';
-  import { tagChipClass } from '$lib/features/boards/tagColors';
+  import type { GetBoardByIdResponse } from '#lib/features/boards/types/boards.api.ts';
+  import { tagChipClass } from '#lib/features/boards/tagColors.ts';
   import { X } from '@lucide/svelte';
 
   let {

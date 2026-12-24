@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { LucideIcon } from '@lucide/svelte';
   import type { Snippet } from 'svelte';
-  import { StatusBadge } from '$lib/ui/components';
-  import type { StatusTone } from '$lib/ui/components/base/StatusBadge.svelte';
+  import { StatusBadge } from '#lib/ui/components/index.ts';
+  import type { StatusTone } from '#lib/ui/components/base/StatusBadge.svelte';
 
   let {
     icon: Icon,

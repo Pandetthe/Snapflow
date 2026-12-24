@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { cn } from '$lib/ui/utils';
-  import Skeleton from '$lib/ui/components/base/Skeleton.svelte';
+  import { cn } from '#lib/ui/utils.ts';
+  import Skeleton from '#lib/ui/components/base/Skeleton.svelte';
 
   let { class: className = '' } = $props<{ class?: string }>();
 </script>

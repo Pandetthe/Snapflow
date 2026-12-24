@@ -2,7 +2,7 @@
   import { DatePicker, type SegmentPart } from 'bits-ui';
   import { parseDate, today, getLocalTimeZone } from '@internationalized/date';
   import { CalendarDays, ChevronLeft, ChevronRight, X, type LucideIcon } from '@lucide/svelte';
-  import { cn, slideReveal } from '$lib/ui/utils';
+  import { cn, slideReveal } from '#lib/ui/utils.ts';
   import { slide } from 'svelte/transition';
 
   interface Props {

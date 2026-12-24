@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Progress } from 'bits-ui';
   import type { ComponentProps } from 'svelte';
-  import { cn } from '$lib/ui/utils';
+  import { cn } from '#lib/ui/utils.ts';
   import { Tween } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
 

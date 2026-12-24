@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { AppError } from '$lib/core/types/app';
-  import { AppDialog, Button } from '$lib/ui/components';
+  import type { AppError } from '#lib/core/types/app.ts';
+  import { AppDialog, Button } from '#lib/ui/components/index.ts';
   import { TriangleAlert } from '@lucide/svelte';
 
   let {

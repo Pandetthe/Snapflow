@@ -1,5 +1,5 @@
 import { WebHaptics } from 'web-haptics';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export type HapticPreset =
   | 'success'
@@ -13,11 +13,8 @@ export type HapticPreset =
   | 'selection'
   | 'nudge'
   | 'buzz';
-export const haptics = browser
-  ? new WebHaptics({
-      debug: true
-    })
-  : null;
+
+export const haptics = browser ? new WebHaptics({ debug: true }) : null;
 
 /**
  * Triggers haptic feedback using the global singleton instance.

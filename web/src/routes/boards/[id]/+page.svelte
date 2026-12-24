@@ -2,35 +2,35 @@
   import { flip } from 'svelte/animate';
   import { fade } from 'svelte/transition';
   import { type DndEvent, SOURCES, TRIGGERS } from 'svelte-dnd-action';
-  import { boardZone } from '$lib/features/boards/actions/boardZone';
-  import { swimlaneFolding } from '$lib/features/boards/stores/swimlaneFolding.svelte';
-  import Swimlane from '$lib/features/boards/components/Swimlane.svelte';
+  import { boardZone } from '#lib/features/boards/actions/boardZone.ts';
+  import { swimlaneFolding } from '#lib/features/boards/stores/swimlaneFolding.svelte.ts';
+  import Swimlane from '#lib/features/boards/components/Swimlane.svelte';
   import BoardSkeleton, {
     type SkeletonBand
-  } from '$lib/features/boards/components/BoardSkeleton.svelte';
-  import SwimlaneModal from '$lib/features/boards/components/SwimlaneModal.svelte';
-  import ListModal from '$lib/features/boards/components/ListModal.svelte';
-  import CardModal from '$lib/features/boards/components/CardModal.svelte';
-  import BoardViewers from '$lib/features/boards/components/BoardViewers.svelte';
+  } from '#lib/features/boards/components/BoardSkeleton.svelte';
+  import SwimlaneModal from '#lib/features/boards/components/SwimlaneModal.svelte';
+  import ListModal from '#lib/features/boards/components/ListModal.svelte';
+  import CardModal from '#lib/features/boards/components/CardModal.svelte';
+  import BoardViewers from '#lib/features/boards/components/BoardViewers.svelte';
   import { tick, untrack } from 'svelte';
-  import { setBoardContext, setBoardUI } from '$lib/features/boards/context/board.context';
-  import { BoardsHub } from '$lib/features/boards/hub/boards.hub';
-  import { createBoardState } from '$lib/features/boards/composables/boardState.svelte';
-  import { errorStore } from '$lib/ui/stores/error.svelte';
-  import { recentBoards } from '$lib/features/boards/stores/recent.svelte';
-  import type { GetBoardByIdResponse } from '$lib/features/boards/types/boards.api';
+  import { setBoardContext, setBoardUI } from '#lib/features/boards/context/board.context.ts';
+  import { BoardsHub } from '#lib/features/boards/hub/boards.hub.ts';
+  import { createBoardState } from '#lib/features/boards/composables/boardState.svelte.ts';
+  import { errorStore } from '#lib/ui/stores/error.svelte.ts';
+  import { recentBoards } from '#lib/features/boards/stores/recent.svelte.ts';
+  import type { GetBoardByIdResponse } from '#lib/features/boards/types/boards.api.ts';
   import {
     Button,
     EmptyState,
     FullBleedLayout,
     GoBackButton,
     LoadingDots
-  } from '$lib/ui/components';
-  import { placeholderOut, triggerHaptic } from '$lib/ui/utils';
+  } from '#lib/ui/components/index.ts';
+  import { placeholderOut, triggerHaptic } from '#lib/ui/utils.ts';
   import { Globe, LayoutGrid, Link, Pencil, Plus, Loader2 } from '@lucide/svelte';
-  import { LAYOUT_FLIP_MS, layoutFlip } from '$lib/features/boards/animations/motion';
-  import { foldSwimlanes, unfoldSwimlanes } from '$lib/features/boards/animations/swimlaneFold';
-  import '$lib/features/boards/styles/board-dnd.css';
+  import { LAYOUT_FLIP_MS, layoutFlip } from '#lib/features/boards/animations/motion.ts';
+  import { foldSwimlanes, unfoldSwimlanes } from '#lib/features/boards/animations/swimlaneFold.ts';
+  import '#lib/features/boards/styles/board-dnd.css';
 
   let { data } = $props();
 

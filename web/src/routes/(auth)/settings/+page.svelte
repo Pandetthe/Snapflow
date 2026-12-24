@@ -5,14 +5,14 @@
     SegmentedControl,
     SettingsSection,
     Switch
-  } from '$lib/ui/components';
+  } from '#lib/ui/components/index.ts';
   import {
     dragHandles,
     type DragHandleVisibility
-  } from '$lib/features/boards/stores/dragHandles.svelte';
-  import { swimlaneFolding } from '$lib/features/boards/stores/swimlaneFolding.svelte';
-  import { theme } from '$lib/ui/stores/theme.svelte';
-  import { triggerHaptic } from '$lib/ui/utils';
+  } from '#lib/features/boards/stores/dragHandles.svelte.ts';
+  import { swimlaneFolding } from '#lib/features/boards/stores/swimlaneFolding.svelte.ts';
+  import { theme } from '#lib/ui/stores/theme.svelte.ts';
+  import { triggerHaptic } from '#lib/ui/utils.ts';
   import {
     FoldVertical,
     Grip,
@@ -29,7 +29,10 @@
   import type { LucideIcon } from '@lucide/svelte';
 
   let backHref = $state('/');
-  afterNavigate(({ from }) => {
+
+  afterNavigate(({ from, shallow, type }) => {
+    if (shallow && type === 'goto') return;
+
     backHref = from?.url.pathname ?? '/';
   });
 

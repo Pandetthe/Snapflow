@@ -1,8 +1,8 @@
-import type { ApiEvent } from '$lib/core/types/api';
-import type { Result } from '$lib/core/types/app';
-import { BaseService } from '$lib/core/base.service';
-import { env } from '$env/dynamic/public';
-import logger from '$lib/logger';
+import type { ApiEvent } from '#lib/core/types/api.ts';
+import type { Result } from '#lib/core/types/app.ts';
+import { BaseService } from '#lib/core/base.service.ts';
+import { PUBLIC_API_BASE_URL } from '$app/env/public';
+import logger from '#lib/logger.ts';
 import type { PasskeyJson, PasskeyOptions } from '../passkeys';
 
 export type ExternalProviderType =
@@ -44,14 +44,13 @@ export interface PasskeySigninRequest {
   state: string;
   rememberMe: boolean;
 }
-
 export interface LdapSigninRequest {
   userName: string;
   password: string;
   rememberMe: boolean;
 }
 
-const apiBaseUrl = () => (env.PUBLIC_API_BASE_URL || '').replace(/\/+$/, '');
+const apiBaseUrl = () => (PUBLIC_API_BASE_URL || '').replace(/\/+$/, '');
 
 export function externalSignInUrl(scheme: string, rememberMe: boolean): string {
   return `${apiBaseUrl()}/auth/external/${encodeURIComponent(scheme)}?rememberMe=${rememberMe}`;
@@ -66,21 +65,17 @@ export interface SigninRequest {
   password: string;
   rememberMe: boolean;
 }
-
 export interface SignupRequest {
   email: string;
   userName: string;
   password: string;
 }
-
 export interface ForgotPasswordRequest {
   email: string;
 }
-
 export interface ResendEmailConfirmationRequest {
   email: string;
 }
-
 export interface ResetPasswordRequest {
   email: string;
   resetCode: string;

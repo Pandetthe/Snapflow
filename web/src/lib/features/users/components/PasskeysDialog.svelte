@@ -1,15 +1,15 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { KeyRound, Pencil, Plus, Trash2 } from '@lucide/svelte';
-  import { AppDialog, Button, InputTextField } from '$lib/ui/components';
+  import { AppDialog, Button, InputTextField } from '#lib/ui/components/index.ts';
   import {
     createPasskey,
     isPasskeyAlreadyOnDevice,
     isPasskeyDismissed,
     passkeysSupported
-  } from '$lib/features/auth/passkeys';
-  import type { Result } from '$lib/core/types/app';
-  import { triggerHaptic } from '$lib/ui/utils';
+  } from '#lib/features/auth/passkeys.ts';
+  import type { Result } from '#lib/core/types/app.ts';
+  import { triggerHaptic } from '#lib/ui/utils.ts';
   import type { Passkey, UsersService } from '../api/users';
 
   const MAX_PASSKEYS = 20;

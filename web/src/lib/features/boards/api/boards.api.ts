@@ -1,6 +1,6 @@
-import type { ApiEvent } from '$lib/core/types/api';
-import type { Result } from '$lib/core/types/app';
-import { BaseService } from '$lib/core/base.service';
+import type { ApiEvent } from '#lib/core/types/api.ts';
+import type { Result } from '#lib/core/types/app.ts';
+import { BaseService } from '#lib/core/base.service.ts';
 import type {
   BoardVisibilityOptionsResponse,
   ChangeBoardVisibilityRequest,
@@ -12,7 +12,7 @@ import type {
   PublicBoardDto,
   ReplaceMembersRequest,
   UpdateBoardRequest
-} from '$lib/features/boards/types/boards.api';
+} from '#lib/features/boards/types/boards.api.ts';
 
 export class BoardsService extends BaseService {
   getBoards(event?: ApiEvent): Promise<Result<GetBoardsResponse.BoardDto[]>> {

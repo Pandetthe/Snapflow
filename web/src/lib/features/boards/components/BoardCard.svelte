@@ -1,9 +1,9 @@
 <script lang="ts">
   import GeoPattern from 'geopattern';
   import { resolve } from '$app/paths';
-  import { cn } from '$lib/ui/utils';
+  import { cn } from '#lib/ui/utils.ts';
   import { Pencil } from '@lucide/svelte';
-  import { Button } from '$lib/ui/components';
+  import { Button } from '#lib/ui/components/index.ts';
 
   let {
     title,
@@ -34,7 +34,7 @@
   )}
 >
   <a
-    href={resolve(`/boards/${id}`)}
+    href={resolve(`boards/${id}`)}
     class="flex flex-1 flex-col transition-all duration-200 hover:-translate-y-1 active:scale-[0.98]"
   >
     <div
@@ -59,7 +59,7 @@
         startIcon={Pencil}
         class="shrink-0 border border-white/20 bg-white/50 shadow-sm backdrop-blur-md hover:bg-white/70 dark:border-white/10 dark:bg-gray-900/50 dark:hover:bg-gray-900/80"
         aria-label="Edit board"
-        href={resolve(`/boards/${id}/edit`)}
+        href={resolve(`boards/${id}/edit`)}
       />
     </div>
   {/if}

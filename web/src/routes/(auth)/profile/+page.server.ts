@@ -1,7 +1,7 @@
 import type { ServerLoadEvent } from '@sveltejs/kit';
-import { AuthService } from '$lib/features/auth/api/auth';
-import { UsersService } from '$lib/features/users/api/users';
-import { apiClient } from '$lib/server/api.server.ts';
+import { AuthService } from '#lib/features/auth/api/auth.ts';
+import { UsersService } from '#lib/features/users/api/users.ts';
+import { apiClient } from '#lib/server/api.server.ts';
 
 export const load = async (event: ServerLoadEvent) => {
   const usersService = new UsersService(apiClient);

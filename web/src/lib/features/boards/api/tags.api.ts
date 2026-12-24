@@ -1,13 +1,13 @@
-import type { ApiEvent } from '$lib/core/types/api';
-import type { Result } from '$lib/core/types/app';
-import { BaseService } from '$lib/core/base.service';
+import type { ApiEvent } from '#lib/core/types/api.ts';
+import type { Result } from '#lib/core/types/app.ts';
+import { BaseService } from '#lib/core/base.service.ts';
 import type {
   CreateTagRequest,
   CreateTagResponse,
   GetBoardByIdResponse,
   UpdateTagRequest,
   UpdateTagResponse
-} from '$lib/features/boards/types/boards.api';
+} from '#lib/features/boards/types/boards.api.ts';
 
 export class TagsService extends BaseService {
   getTags(boardId: number, event?: ApiEvent): Promise<Result<GetBoardByIdResponse.TagDto[]>> {

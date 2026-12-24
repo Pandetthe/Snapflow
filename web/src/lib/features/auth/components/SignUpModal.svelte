@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { AppDialog, Button } from '$lib/ui/components';
+  import { AppDialog, Button } from '#lib/ui/components/index.ts';
   import { Check } from '@lucide/svelte';
 
   let {

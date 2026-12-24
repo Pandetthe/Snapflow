@@ -1,5 +1,5 @@
 import pino, { type TransportTargetOptions } from 'pino';
-import { browser, dev } from '$app/environment';
+import { browser, dev } from '$app/env';
 import { trace, context } from '@opentelemetry/api';
 
 const isServer = !browser;

@@ -1,10 +1,10 @@
-import type { Handle, HandleServerError } from '@sveltejs/kit';
-import { env as privateEnv } from '$env/dynamic/private';
-import { env } from '$env/dynamic/public';
-import { UsersService } from '$lib/features/users/api/users';
-import { apiClient } from '$lib/server/api.server.ts';
-import logger from '$lib/logger';
-import { requestCounter, requestDuration, errorCounter } from '$lib/metrics';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
+import { COOKIE_DOMAIN } from '$app/env/private';
+import { PUBLIC_API_BASE_URL } from '$app/env/public';
+import { UsersService } from '#lib/features/users/api/users.ts';
+import { apiClient } from '#lib/server/api.server.ts';
+import logger from '#lib/logger.ts';
+import { requestCounter, requestDuration, errorCounter } from '#lib/metrics.ts';
 
 export const handle: Handle = async ({ event, resolve }) => {
   const start = Date.now();
@@ -19,7 +19,7 @@ export const handle: Handle = async ({ event, resolve }) => {
         event.locals.user = result.value;
       } else if (result.problem?.status === 401) {
         event.locals.session = null;
-        const cookieDomain = privateEnv.COOKIE_DOMAIN || undefined;
+        const cookieDomain = COOKIE_DOMAIN || undefined;
         event.cookies.delete('Snapflow.Auth.Cookie', { path: '/', domain: cookieDomain });
       }
     } catch (err) {
@@ -29,7 +29,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
   const response = await resolve(event);
 
-  const apiBaseUrl = env.PUBLIC_API_BASE_URL || '';
+  const apiBaseUrl = PUBLIC_API_BASE_URL || '';
   const wsBaseUrl = apiBaseUrl.replace(/^http/, 'ws');
   // CSP path matching: a path without a trailing slash is an exact match only.
   // Adding '/' makes it a prefix match, covering all subpaths (e.g. /api/auth/sign-in).
@@ -86,7 +86,9 @@ export const handle: Handle = async ({ event, resolve }) => {
   return response;
 };
 
-export const handleError: HandleServerError = ({ error, event }) => {
+export const handleError: HandleServerError = ({ kind, error, event }) => {
+  if (kind === 'app') return;
+
   errorCounter.add(1, {
     method: event.request.method,
     url: event.url.pathname

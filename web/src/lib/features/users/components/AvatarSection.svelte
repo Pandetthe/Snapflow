@@ -5,14 +5,14 @@
     SegmentedControl,
     Dropzone,
     SettingsSection
-  } from '$lib/ui/components';
+  } from '#lib/ui/components/index.ts';
   import { AvatarType, type UsersService } from '../api/users';
   import { avatarBust, bustAvatar } from '../avatarBust.svelte';
-  import { errorStore } from '$lib/ui/stores/error.svelte';
+  import { errorStore } from '#lib/ui/stores/error.svelte.ts';
   import { Check, Upload, Sparkles, User as UserIcon, Camera } from '@lucide/svelte';
-  import { invalidateAll } from '$app/navigation';
+  import { refreshAll } from '$app/navigation';
   import { slide } from 'svelte/transition';
-  import { slideReveal, triggerHaptic } from '$lib/ui/utils';
+  import { slideReveal, triggerHaptic } from '#lib/ui/utils.ts';
   import { untrack } from 'svelte';
 
   let {
@@ -85,7 +85,7 @@
       triggerHaptic('success');
       avatarFiles = [];
       bustAvatar();
-      await invalidateAll();
+      await refreshAll();
     } else {
       triggerHaptic('error');
       errorStore.addError(result.problem?.title ?? null, result.problem?.detail ?? null);

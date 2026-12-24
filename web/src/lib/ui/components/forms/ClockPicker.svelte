@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn } from '$lib/ui/utils';
+  import { cn } from '#lib/ui/utils.ts';
 
   interface Props {
     hourCycle?: 12 | 24;

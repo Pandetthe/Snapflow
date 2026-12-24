@@ -1,8 +1,8 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { BoardsService } from '$lib/features/boards/api/boards.api';
-import { apiClient } from '$lib/server/api.server';
-import type { GetBoardByIdResponse } from '$lib/features/boards/types/boards.api';
+import { BoardsService } from '#lib/features/boards/api/boards.api.ts';
+import { apiClient } from '#lib/server/api.server.ts';
+import type { GetBoardByIdResponse } from '#lib/features/boards/types/boards.api.ts';
 
 export const load: PageServerLoad = async (event) => {
   const boardId = parseInt(event.params.id);

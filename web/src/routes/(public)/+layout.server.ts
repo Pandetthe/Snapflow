@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
-import { AuthService } from '$lib/features/auth/api/auth';
-import { apiClient } from '$lib/server/api.server.ts';
+import { AuthService } from '#lib/features/auth/api/auth.ts';
+import { apiClient } from '#lib/server/api.server.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async (event) => {

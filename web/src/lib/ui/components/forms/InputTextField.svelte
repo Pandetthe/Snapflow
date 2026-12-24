@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { HTMLInputAttributes } from 'svelte/elements';
   import { Label } from 'bits-ui';
-  import { cn, slideReveal } from '$lib/ui/utils';
+  import { cn, slideReveal } from '#lib/ui/utils.ts';
   import { Eye, EyeOff, Search, Loader2, type LucideIcon } from '@lucide/svelte';
   import { slide } from 'svelte/transition';
 

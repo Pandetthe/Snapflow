@@ -11,11 +11,11 @@
     RadioGroup,
     Textarea,
     Progress
-  } from '$lib/ui/components';
+  } from '#lib/ui/components/index.ts';
   import { CalendarDays, Clock3, CreditCard, Plus, Settings } from '@lucide/svelte';
   import { onMount } from 'svelte';
-  import { FullLayout } from '$lib/ui/components';
-  import BoardCard from '$lib/features/boards/components/BoardCard.svelte';
+  import { FullLayout } from '#lib/ui/components/index.ts';
+  import BoardCard from '#lib/features/boards/components/BoardCard.svelte';
 
   let switchDefault = $state(false);
   let switchChecked = $state(true);

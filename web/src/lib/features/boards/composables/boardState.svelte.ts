@@ -1,5 +1,5 @@
 import type { GetBoardByIdResponse, GetBoardDetailsResponse } from '../types/boards.api';
-import { noticeStore } from '$lib/ui/stores/notice.svelte';
+import { noticeStore } from '#lib/ui/stores/notice.svelte.ts';
 import { SvelteMap } from 'svelte/reactivity';
 import { goto } from '$app/navigation';
 import { resolve } from '$app/paths';
@@ -87,8 +87,8 @@ export function createBoardState(
    */
   function leaveBoard(title: string, message: string) {
     noticeStore.add(title, message);
-    // invalidateAll so the boards page is loaded again without this board.
-    goto(resolve('/'), { invalidateAll: true });
+    // refreshAll so the boards page is loaded again without this board.
+    goto(resolve('/'), { refreshAll: true });
   }
 
   const commands = createBoardCommands({

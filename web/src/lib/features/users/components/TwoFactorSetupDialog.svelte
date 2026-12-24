@@ -1,8 +1,8 @@
 <script lang="ts">
   import QRCode from 'qrcode';
   import { ShieldCheck } from '@lucide/svelte';
-  import { AppDialog, Button, CodeInput, Skeleton } from '$lib/ui/components';
-  import { createForm } from '$lib/ui/utils';
+  import { AppDialog, Button, CodeInput, Skeleton } from '#lib/ui/components/index.ts';
+  import { createForm } from '#lib/ui/utils.ts';
   import type { AuthenticatorSetup, UsersService } from '../api/users';
   import RecoveryCodes from './RecoveryCodes.svelte';
 

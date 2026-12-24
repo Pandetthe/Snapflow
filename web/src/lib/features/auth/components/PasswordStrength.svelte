@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { authConfig } from '$lib/config/auth';
+  import { authConfig } from '#lib/config/auth.ts';
   import { slide } from 'svelte/transition';
-  import { slideReveal } from '$lib/ui/utils';
+  import { slideReveal } from '#lib/ui/utils.ts';
 
   let { password = '' } = $props<{ password?: string }>();
 

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Button } from '$lib/ui/components';
-  import githubBlack from '$lib/assets/github-black.svg';
-  import githubWhite from '$lib/assets/github-white.svg';
-  import { cn } from '$lib/ui/utils';
+  import { Button } from '#lib/ui/components/index.ts';
+  import githubBlack from '#lib/assets/github-black.svg';
+  import githubWhite from '#lib/assets/github-white.svg';
+  import { cn } from '#lib/ui/utils.ts';
 
   interface Props {
     href?: string;

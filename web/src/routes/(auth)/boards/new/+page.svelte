@@ -1,13 +1,19 @@
 <script lang="ts">
-  import { BoardsService } from '$lib/features/boards/api/boards.api';
-  import { apiClient } from '$lib/core/api.client';
-  import { Button, FullLayout, InputTextField, GoBackButton, Textarea } from '$lib/ui/components';
-  import BoardMembersEditor from '$lib/features/boards/components/BoardMembersEditor.svelte';
-  import { createForm } from '$lib/ui/utils';
+  import { BoardsService } from '#lib/features/boards/api/boards.api.ts';
+  import { apiClient } from '#lib/core/api.client.ts';
+  import {
+    Button,
+    FullLayout,
+    InputTextField,
+    GoBackButton,
+    Textarea
+  } from '#lib/ui/components/index.ts';
+  import BoardMembersEditor from '#lib/features/boards/components/BoardMembersEditor.svelte';
+  import { createForm } from '#lib/ui/utils.ts';
   import { Plus, Users } from '@lucide/svelte';
-  import type { BoardVisibility } from '$lib/features/boards/types/boards.api';
-  import type { OwnerMember, SelectedMember } from '$lib/features/boards/types/members';
-  import VisibilitySelector from '$lib/features/boards/components/VisibilitySelector.svelte';
+  import type { BoardVisibility } from '#lib/features/boards/types/boards.api.ts';
+  import type { OwnerMember, SelectedMember } from '#lib/features/boards/types/members.ts';
+  import VisibilitySelector from '#lib/features/boards/components/VisibilitySelector.svelte';
 
   const boardsService = new BoardsService(apiClient);
 

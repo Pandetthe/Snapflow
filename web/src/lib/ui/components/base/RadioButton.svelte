@@ -1,6 +1,6 @@
 <script lang="ts">
   import { RadioGroup } from 'bits-ui';
-  import { cn, slideReveal } from '$lib/ui/utils';
+  import { cn, slideReveal } from '#lib/ui/utils.ts';
   import { slide } from 'svelte/transition';
 
   interface Props {

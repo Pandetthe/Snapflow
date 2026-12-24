@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { FullLayout } from '$lib/ui/components';
-  import BoardsOverview from '$lib/features/boards/components/BoardsOverview.svelte';
-  import PublicBoards from '$lib/features/boards/components/PublicBoards.svelte';
-  import LastRefreshed from '$lib/features/boards/components/LastRefreshed.svelte';
-  import HomeIntro from '$lib/features/home/components/HomeIntro.svelte';
+  import { FullLayout } from '#lib/ui/components/index.ts';
+  import BoardsOverview from '#lib/features/boards/components/BoardsOverview.svelte';
+  import PublicBoards from '#lib/features/boards/components/PublicBoards.svelte';
+  import LastRefreshed from '#lib/features/boards/components/LastRefreshed.svelte';
+  import HomeIntro from '#lib/features/home/components/HomeIntro.svelte';
 
   let { data } = $props();
 </script>
