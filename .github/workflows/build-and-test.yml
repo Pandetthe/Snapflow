@@ -14,35 +14,44 @@ on:
       - "server/**"
       - "web/**"
       - "scripts/**"
+      - ".github/workflows/build-and-test.yml"
   workflow_dispatch:
+  workflow_call:
 
 permissions:
-  contents: write
-  packages: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   server:
     name: Build & Test Server
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.x"
       - name: Build
         run: dotnet build ./server/Snapflow.slnx
+      - name: Format
+        run: dotnet format ./server/Snapflow.slnx --verify-no-changes --no-restore
       - name: Test
         run: dotnet test ./server/Snapflow.slnx
 
   web:
     name: Build & Test Web
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       API_BASE_URL: http://api:3001
       PUBLIC_API_BASE_URL: http://api:3001
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: "npm"
@@ -56,7 +65,7 @@ jobs:
       - name: Build
         run: npm run build --prefix web
       - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
+        run: npx playwright install --with-deps chromium
         working-directory: ./web
       - name: Run Tests
         run: |

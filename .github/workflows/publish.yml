@@ -8,25 +8,31 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
-  packages: write
+  contents: read
 
 jobs:
+  check:
+    uses: ./.github/workflows/build-and-test.yml
+
   bump:
     name: Bump and Tag
+    needs: check
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     outputs:
       new_version: ${{ steps.bump.outputs.new_version }}
-      tagged: ${{ steps.tag_check.outputs.tagged }}
       tag: ${{ steps.tag_check.outputs.tag }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
 
@@ -35,46 +41,15 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-      - name: Check for real changes
-        id: check
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          if git describe --tags --abbrev=0 >/dev/null 2>&1; then
-            LAST_REF="$(git describe --tags --abbrev=0)"
-            echo "Last tag: $LAST_REF"
-          else
-            LAST_REF="$(git rev-list --max-parents=0 HEAD)"
-            echo "No tags found. Using first commit as base: $LAST_REF"
-          fi
-
-          REAL_CHANGES=$(
-            git diff --name-only "$LAST_REF" HEAD |
-            grep -vE '(\.md$|LICENSE$|^\.gitignore$|^\.dockerignore$|^\.editorconfig$|^\.github/|^\.vscode/|^scripts/)' |
-            wc -l
-          )
-
-          echo "count=$REAL_CHANGES" >> "$GITHUB_OUTPUT"
-
       - name: Bump Versions
-        if: github.event_name == 'workflow_dispatch' || steps.check.outputs.count > 0
         id: bump
         run: node scripts/bump-versions.mjs
 
-      - name: Commit, Push and Tag (or skip)
+      - name: Commit, Push and Tag
         id: tag_check
         shell: bash
         run: |
           set -euo pipefail
-
-          echo "tagged=false" >> "$GITHUB_OUTPUT"
-          echo "tag=" >> "$GITHUB_OUTPUT"
-
-          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "${{ steps.check.outputs.count }}" -eq 0 ]; then
-            echo "No release-worthy changes detected; skipping tagging."
-            exit 0
-          fi
 
           VERSION="${{ steps.bump.outputs.new_version }}"
 
@@ -88,67 +63,35 @@ jobs:
           git add .
           git commit -m "chore(release): $VERSION [skip ci]" || echo "Nothing to commit."
           git tag "$TAG"
-          git push origin main --tags
+          git push --atomic origin HEAD:main "$TAG"
 
-          echo "tagged=true" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-
-  publish:
-    name: Create GitHub Release
-    needs: bump
-    if: needs.bump.outputs.tagged == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.bump.outputs.tag }}
-          fetch-depth: 0
-
-      - name: Build Changelog
-        id: build_changelog
-        uses: mikepenz/release-changelog-builder-action@v5
-        with:
-          configuration: ".github/release-changelog-config.json"
-          toTag: ${{ needs.bump.outputs.tag }}
-          mode: "COMMIT"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ needs.bump.outputs.tag }}
-          body: ${{ steps.build_changelog.outputs.changelog }}
 
   docker-server:
     name: Build & Push Server Image (GHCR)
     needs: bump
-    if: needs.bump.outputs.tagged == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.bump.outputs.tag }}
 
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
-
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Log in to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push (server)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./server
           file: ./server/Dockerfile
@@ -160,31 +103,28 @@ jobs:
   docker-web:
     name: Build & Push Web Image (GHCR)
     needs: bump
-    if: needs.bump.outputs.tagged == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.bump.outputs.tag }}
 
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
-
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Log in to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push (web)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./web
           file: ./web/Dockerfile
@@ -192,3 +132,33 @@ jobs:
           tags: |
             ghcr.io/pandetthe/snapflow-web:latest
             ghcr.io/pandetthe/snapflow-web:${{ needs.bump.outputs.tag }}
+
+  publish:
+    name: Create GitHub Release
+    needs: [bump, docker-server, docker-web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.bump.outputs.tag }}
+          fetch-depth: 0
+
+      - name: Build Changelog
+        id: build_changelog
+        uses: mikepenz/release-changelog-builder-action@v6
+        with:
+          configuration: ".github/release-changelog-config.json"
+          toTag: ${{ needs.bump.outputs.tag }}
+          mode: "COMMIT"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ needs.bump.outputs.tag }}
+          body: ${{ steps.build_changelog.outputs.changelog }}
