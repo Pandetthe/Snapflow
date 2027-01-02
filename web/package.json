@@ -97,7 +97,8 @@
   },
   "overrides": {
     "serialize-javascript": "^7.0.5",
-    "extend": "^3.0.2"
+    "extend": "^3.0.2",
+    "@opentelemetry/instrumentation-http": "$@opentelemetry/instrumentation-http"
   },
   "imports": {
     "#lib/*": "./src/lib/*"
