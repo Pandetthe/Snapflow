@@ -1,0 +1,20 @@
+name: Translation
+description: Ask for Snapflow in your language
+labels: [translation]
+body:
+  - type: markdown
+    attributes:
+      value: Snapflow is only available in English for now. Requests help to decide which languages to add first.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I can prepare the translation
+        - label: I can check the translation
