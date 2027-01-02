@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question
+    url: https://github.com/Pandetthe/snapflow/discussions/new?category=q-a
+    about: Ask for help or how something works.
+  - name: Security vulnerability
+    url: https://github.com/Pandetthe/snapflow/security/advisories/new
+    about: Please report it in private, not in an issue.

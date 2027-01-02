@@ -64,4 +64,4 @@ dotnet format ./server/Snapflow.slnx --verify-no-changes
 
 Code contributions are welcome! Please commit any pull requests against the main branch.
 
-Security audits and feedback are welcome. Please open an issue or email us privately if the report is sensitive in nature. You can read our security policy in the SECURITY.md file.
+Security audits and feedback are welcome. Please report vulnerabilities in private, as described in the [security policy](SECURITY.md).

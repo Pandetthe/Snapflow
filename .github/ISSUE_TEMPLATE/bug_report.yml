@@ -1,0 +1,45 @@
+name: Bug report
+description: Something is broken or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect? A screenshot helps, but check that nothing private is on it.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you use Snapflow?
+      options:
+        - snapflow.pl
+        - Self-hosted
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Only if you host it yourself.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error messages
+      description: Remove passwords, tokens and other private data first.
+      render: text
