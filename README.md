@@ -5,14 +5,13 @@
 
 # Snapflow
 
-Snapflow is a free and open source kanban board for teams. Work is organized in
-swimlanes, lists and cards, and every change is pushed over SignalR to everyone
-viewing the board.
+Free and open source kanban board for teams. Work is organized in swimlanes, lists and cards, and
+everyone viewing a board sees changes live.
 
-**Snapflow is still under construction.** It is not ready for production use: features
-are incomplete, and the database schema and the HTTP API change without notice. An
-older version that runs on its own lives on the
-[proof-of-concept branch](https://github.com/Pandetthe/snapflow/tree/proof-of-concept).
+> [!WARNING]
+> Snapflow is under construction and not ready for production. Features are incomplete, and the database
+> schema and the API change without notice. An older version that runs on its own is on the
+> [proof-of-concept branch](https://github.com/Pandetthe/snapflow/tree/proof-of-concept).
 
 <p align="center">
   <img src="docs/images/03-public-board.jpg" alt="Swimlanes, lists, cards and tags" width="49%">
@@ -23,45 +22,21 @@ older version that runs on its own lives on the
   <img src="docs/images/06-board-visibility-and-team.jpg" alt="Visibility and team roles" width="49%">
 </p>
 
-## Development
+## Run it locally
 
-Requires the .NET SDK pinned in [`global.json`](global.json), Node 24, and a container
-runtime Aspire can drive.
+Requires the .NET SDK from [`global.json`](global.json), Node 24 and Docker or Podman.
 
 ```sh
 npm ci --prefix web
 dotnet run --project deployment/AppHost/AppHost.csproj
 ```
 
-The Aspire dashboard prints a URL for every resource. Open the gateway to reach the
-app: it serves the web client at `/` and proxies the API under `/api`, which in
-development also exposes an OpenAPI document and a Scalar reference.
-
-```sh
-dotnet test ./server/Snapflow.slnx
-npm run lint --prefix web && npm run check --prefix web && npm run test:unit --prefix web
-```
-
-Architecture tests enforce the clean architecture layering and the CQRS conventions.
-`server/templates/` holds `dotnet new` templates that follow them.
-
-C# formatting follows [`.editorconfig`](.editorconfig) and is applied by `dotnet format`.
-A pre-commit hook that formats the staged `.cs` files ships in `.git-hooks/`, so point
-git at it once per clone:
-
-```sh
-git config core.hooksPath .git-hooks
-```
-
-To format the whole solution by hand, or to check it without writing changes:
-
-```sh
-dotnet format ./server/Snapflow.slnx
-dotnet format ./server/Snapflow.slnx --verify-no-changes
-```
+Open the gateway address from the Aspire dashboard.
 
 ## Contribute
 
-Code contributions are welcome! Please commit any pull requests against the main branch.
-
-Security audits and feedback are welcome. Please report vulnerabilities in private, as described in the [security policy](SECURITY.md).
+- [Report a bug](https://github.com/Pandetthe/snapflow/issues/new?template=bug_report.yml), [request a feature](https://github.com/Pandetthe/snapflow/issues/new?template=feature_request.yml) or
+  [ask for a translation](https://github.com/Pandetthe/snapflow/issues/new?template=translation.yml).
+- Ask questions in [Discussions](https://github.com/Pandetthe/snapflow/discussions).
+- Pull requests are welcome, see the [contributing guide](CONTRIBUTING.md).
+- Report security problems [in private](SECURITY.md).
