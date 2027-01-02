@@ -103,7 +103,7 @@
 
       {#if page.status !== 404}
         <Button
-          href="https://github.com/Pandetthe/Snapflow/issues"
+          href="https://github.com/Pandetthe/snapflow/issues"
           variant="outline"
           size="lg"
           class="inline-flex min-w-40 items-center justify-center"

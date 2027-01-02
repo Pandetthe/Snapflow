@@ -1,7 +1,7 @@
-[![License](https://img.shields.io/github/license/Pandetthe/Snapflow?label=License&color=%230b0&style=flat-square)](https://github.com/Pandetthe/Snapflow/blob/main/LICENSE)
-[![Release](https://img.shields.io/github/v/release/Pandetthe/Snapflow?label=Release&style=flat-square&color=blue)](https://github.com/Pandetthe/Snapflow/releases)
-[![Build & Test](https://img.shields.io/github/actions/workflow/status/Pandetthe/Snapflow/build-and-test.yml?label=Build%20%26%20Test&style=flat-square&logo=githubactions)](https://github.com/Pandetthe/Snapflow/actions/workflows/build-and-test.yml)
-[![Security Scan](https://img.shields.io/github/actions/workflow/status/Pandetthe/Snapflow/security.yml?label=Security%20Scan&style=flat-square&logo=githubactions)](https://github.com/Pandetthe/Snapflow/actions/workflows/security.yml)
+[![License](https://img.shields.io/github/license/Pandetthe/snapflow?label=License&color=%230b0&style=flat-square)](https://github.com/Pandetthe/snapflow/blob/main/LICENSE)
+[![Release](https://img.shields.io/github/v/release/Pandetthe/snapflow?label=Release&style=flat-square&color=blue)](https://github.com/Pandetthe/snapflow/releases)
+[![Build & Test](https://img.shields.io/github/actions/workflow/status/Pandetthe/snapflow/build-and-test.yml?label=Build%20%26%20Test&style=flat-square&logo=githubactions)](https://github.com/Pandetthe/snapflow/actions/workflows/build-and-test.yml)
+[![Security Scan](https://img.shields.io/github/actions/workflow/status/Pandetthe/snapflow/security.yml?label=Security%20Scan&style=flat-square&logo=githubactions)](https://github.com/Pandetthe/snapflow/actions/workflows/security.yml)
 
 # Snapflow
 
@@ -12,7 +12,7 @@ viewing the board.
 **Snapflow is still under construction.** It is not ready for production use: features
 are incomplete, and the database schema and the HTTP API change without notice. An
 older version that runs on its own lives on the
-[proof-of-concept branch](https://github.com/Pandetthe/Snapflow/tree/proof-of-concept).
+[proof-of-concept branch](https://github.com/Pandetthe/snapflow/tree/proof-of-concept).
 
 <p align="center">
   <img src="docs/images/03-public-board.jpg" alt="Swimlanes, lists, cards and tags" width="49%">
